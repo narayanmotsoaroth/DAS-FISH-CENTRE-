@@ -1,0 +1,2940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>DAS FISH CENTER | User Panel</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#061a29;
+  color:#eefaff;
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+.login{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:linear-gradient(145deg,#052238,#087786);
+}
+
+.card,.panel{
+  background:#0c2638;
+  border:1px solid #1d5267;
+  border-radius:18px;
+}
+
+.card{
+  width:min(430px,100%);
+  padding:28px;
+}
+
+.brand{
+  font-size:25px;
+  font-weight:800;
+  color:#4ee0c0;
+}
+
+.muted{color:#9db8c7}
+
+label{
+  display:block;
+  margin:14px 0 7px;
+}
+
+input,select{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #28566a;
+  background:#081a29;
+  color:white;
+  outline:none;
+}
+
+input:focus,select:focus{
+  border-color:#20b99a;
+}
+
+.btn{
+  border:0;
+  border-radius:10px;
+  padding:11px 15px;
+  background:#20b99a;
+  color:#06251e;
+  font-weight:700;
+}
+
+.btn.secondary{
+  background:#17445a;
+  color:#dff7ff;
+}
+
+.btn.danger{
+  background:#c64b5b;
+  color:white;
+}
+
+.btn.full{width:100%}
+
+.error{
+  color:#ff8995;
+  margin-top:12px;
+  min-height:20px;
+}
+
+.success{
+  color:#55e1c1;
+  margin-top:12px;
+  min-height:20px;
+}
+
+.top{
+  min-height:64px;
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#081d2d;
+  border-bottom:1px solid #1a465b;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.layout{
+  display:flex;
+  min-height:calc(100vh - 64px);
+}
+
+aside{
+  width:225px;
+  flex-shrink:0;
+  background:#092234;
+  border-right:1px solid #173f53;
+  padding:14px;
+}
+
+.nav{
+  width:100%;
+  text-align:left;
+  border:0;
+  background:transparent;
+  color:#aac5d2;
+  padding:12px;
+  border-radius:9px;
+  margin-bottom:5px;
+  font-size:14px;
+}
+
+.nav:hover,.nav.active{
+  background:#123b50;
+  color:#55e1c1;
+}
+
+main{
+  flex:1;
+  width:100%;
+  max-width:1400px;
+  margin:auto;
+  padding:20px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:14px;
+}
+
+.stat{
+  padding:18px;
+  border-radius:15px;
+  background:#0d2a3c;
+  border:1px solid #1c4b60;
+}
+
+.stat span{
+  color:#9db8c7;
+  font-size:14px;
+}
+
+.stat b{
+  display:block;
+  font-size:27px;
+  color:#55e1c1;
+  margin-top:7px;
+}
+
+.panel{
+  padding:18px;
+  margin-bottom:18px;
+}
+
+.row{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.row>div{
+  flex:1;
+  min-width:180px;
+}
+
+.fishGrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:15px;
+}
+
+.fishCard{
+  background:#0d2a3c;
+  border:1px solid #1c4b60;
+  border-radius:15px;
+  overflow:hidden;
+}
+
+.fishCard img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  background:#173849;
+}
+
+.fishInfo{padding:14px}
+
+.fishName{
+  font-size:18px;
+  font-weight:bold;
+}
+
+.price{
+  color:#55e1c1;
+  font-size:17px;
+  font-weight:bold;
+  margin:8px 0 12px;
+}
+
+.qtyRow{
+  display:flex;
+  gap:7px;
+  align-items:center;
+}
+
+.qtyRow input{width:80px}
+
+.tablewrap{overflow:auto}
+
+.table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:700px;
+}
+
+.table th,.table td{
+  padding:11px;
+  text-align:left;
+  border-bottom:1px solid #1c4355;
+  vertical-align:top;
+}
+
+.table th{color:#78d8c5}
+
+.badge{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  background:#174b58;
+  color:#8ef0db;
+  font-size:12px;
+}
+
+.badge.pending{
+  background:#594c1a;
+  color:#ffe38a;
+}
+
+.badge.processing{
+  background:#174c69;
+  color:#8fdcff;
+}
+
+.badge.completed{
+  background:#18533f;
+  color:#7ff0bd;
+}
+
+.badge.cancelled,.badge.rejected{
+  background:#592631;
+  color:#ff9aa8;
+}
+
+.cartItem{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid #1c4355;
+}
+
+.cartLeft{flex:1}
+
+.cartName{font-weight:bold}
+
+.cartMeta{
+  color:#9db8c7;
+  font-size:13px;
+  margin-top:4px;
+}
+
+.cartActions{
+  display:flex;
+  gap:6px;
+  align-items:center;
+}
+
+.totalBox{
+  margin-top:15px;
+  padding:15px;
+  border-radius:12px;
+  background:#081a29;
+  border:1px solid #28566a;
+}
+
+.totalLine{
+  display:flex;
+  justify-content:space-between;
+  margin:7px 0;
+}
+
+.grandTotal{
+  font-size:20px;
+  color:#55e1c1;
+  font-weight:bold;
+}
+
+.upiBox{
+  text-align:center;
+  background:#081a29;
+  border:1px solid #28566a;
+  border-radius:15px;
+  padding:20px;
+  margin-top:15px;
+}
+
+.qr{
+  width:220px;
+  height:220px;
+  object-fit:contain;
+  background:white;
+  padding:8px;
+  border-radius:12px;
+  margin:15px auto;
+  display:block;
+}
+
+.upiId{
+  color:#55e1c1;
+  font-weight:bold;
+  font-size:18px;
+  word-break:break-all;
+}
+
+.profileBox{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+
+.profileItem{
+  background:#081a29;
+  border:1px solid #28566a;
+  border-radius:12px;
+  padding:14px;
+}
+
+.profileItem small{
+  display:block;
+  color:#9db8c7;
+  margin-bottom:6px;
+}
+
+.empty{
+  text-align:center;
+  color:#9db8c7;
+  padding:30px;
+}
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  display:grid;
+  place-items:center;
+  padding:20px;
+  z-index:100;
+}
+
+.modalBox{
+  width:min(520px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:#0c2638;
+  border:1px solid #1d5267;
+  border-radius:18px;
+  padding:20px;
+}
+
+.modalHead{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.closeBtn{
+  border:0;
+  background:#17445a;
+  color:white;
+  width:35px;
+  height:35px;
+  border-radius:50%;
+}
+
+.orderItems{
+  margin-top:12px;
+  padding:12px;
+  background:#081a29;
+  border-radius:10px;
+}
+
+.infoBox{
+  padding:12px;
+  margin-top:12px;
+  background:#081a29;
+  border:1px solid #28566a;
+  border-radius:10px;
+}
+
+@media(max-width:700px){
+
+  .top{padding:11px 12px}
+
+  .top .brand{font-size:17px}
+
+  .top .btn{
+    padding:9px 11px;
+    font-size:13px;
+  }
+
+  .layout{display:block}
+
+  aside{
+    width:100%;
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    padding:8px;
+    border-right:0;
+    border-bottom:1px solid #173f53;
+  }
+
+  .nav{
+    width:auto;
+    min-width:max-content;
+    margin:0;
+    padding:10px 12px;
+    white-space:nowrap;
+    font-size:13px;
+  }
+
+  main{padding:12px}
+
+  .stats{grid-template-columns:1fr 1fr}
+
+  .row>div{min-width:100%}
+
+  .fishGrid{grid-template-columns:1fr}
+
+  .qr{
+    width:180px;
+    height:180px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+
+<section id="authScreen" class="login">
+
+<div class="card">
+
+<div class="brand">🐟 DAS FISH CENTER</div>
+
+<p class="muted" id="authTitle">User Login</p>
+
+<div id="loginForm">
+
+<label>Email</label>
+<input id="loginEmail" type="email" placeholder="Enter email">
+
+<label>Password</label>
+<input id="loginPassword" type="password" placeholder="Enter password">
+
+<button id="loginBtn" class="btn full" style="margin-top:18px">
+Login
+</button>
+
+<p style="text-align:center">
+<button id="showRegister" class="btn secondary">
+Create Account
+</button>
+</p>
+
+</div>
+
+<div id="registerForm" class="hidden">
+
+<label>Name</label>
+<input id="regName" placeholder="Your name">
+
+<label>Email</label>
+<input id="regEmail" type="email" placeholder="Email">
+
+<label>Phone</label>
+<input id="regPhone" placeholder="Phone number">
+
+<label>Delivery Address</label>
+<input id="regAddress" placeholder="Your address">
+
+<label>Password</label>
+<input id="regPassword" type="password" placeholder="Minimum 6 characters">
+
+<button id="registerBtn" class="btn full" style="margin-top:18px">
+Register
+</button>
+
+<p style="text-align:center">
+<button id="showLogin" class="btn secondary">
+Back to Login
+</button>
+</p>
+
+</div>
+
+<div id="authError" class="error"></div>
+
+</div>
+</section>
+
+
+<!-- ================= APP ================= -->
+
+<section id="app" class="hidden">
+
+<header class="top">
+
+<div class="brand">
+🐟 DAS FISH CENTER
+<span class="muted"> / USER</span>
+</div>
+
+<button id="logoutBtn" class="btn danger">Logout</button>
+
+</header>
+
+<div class="layout">
+
+<aside>
+
+<button class="nav active" data-tab="dashboard">🏠 Dashboard</button>
+<button class="nav" data-tab="shop">🐟 Fish Shop</button>
+<button class="nav" data-tab="cart">🛒 Cart</button>
+<button class="nav" data-tab="orders">📦 My Orders</button>
+<button class="nav" data-tab="topups">💳 Top-up History</button>
+<button class="nav" data-tab="wallet">💰 Wallet / Add Fund</button>
+<button class="nav" data-tab="profile">👤 Profile</button>
+
+</aside>
+
+<main>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="tab">
+
+<h2>Welcome, <span id="dashName">User</span> 👋</h2>
+
+<div class="stats">
+
+<div class="stat">
+<span>Wallet Balance</span>
+<b id="statWallet">₹0.00</b>
+</div>
+
+<div class="stat">
+<span>Cart Items</span>
+<b id="statCart">0</b>
+</div>
+
+<div class="stat">
+<span>Total Orders</span>
+<b id="statOrders">0</b>
+</div>
+
+<div class="stat">
+<span>Pending Top-ups</span>
+<b id="statPendingTopups">0</b>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>Latest Orders</h3>
+
+<div id="dashboardOrders"></div>
+
+</div>
+
+</section>
+
+
+<!-- SHOP -->
+
+<section id="shop" class="tab hidden">
+
+<h2>🐟 Fish Shop</h2>
+
+<div class="panel">
+
+<input id="fishSearch" placeholder="Search fish...">
+
+</div>
+
+<div id="fishGrid" class="fishGrid"></div>
+
+</section>
+
+
+<!-- CART -->
+
+<section id="cart" class="tab hidden">
+
+<h2>🛒 My Cart</h2>
+
+<div class="panel">
+
+<div id="cartBody"></div>
+<div id="cartTotal"></div>
+
+</div>
+
+</section>
+
+
+<!-- ORDERS -->
+
+<section id="orders" class="tab hidden">
+
+<h2>📦 My Orders</h2>
+
+<div class="panel tablewrap">
+
+<table class="table">
+
+<thead>
+<tr>
+<th>Order ID</th>
+<th>Items</th>
+<th>Total</th>
+<th>Payment</th>
+<th>Status</th>
+<th>Date</th>
+<th>View</th>
+</tr>
+</thead>
+
+<tbody id="ordersBody"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- TOPUPS -->
+
+<section id="topups" class="tab hidden">
+
+<h2>💳 Top-up History</h2>
+
+<div class="panel tablewrap">
+
+<table class="table">
+
+<thead>
+<tr>
+<th>Amount</th>
+<th>Method</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+</thead>
+
+<tbody id="topupBody"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- WALLET -->
+
+<section id="wallet" class="tab hidden">
+
+<h2>💰 Wallet & Add Fund</h2>
+
+<div class="panel">
+
+<h3>
+Current Balance:
+<span id="walletBalance" class="grandTotal">₹0.00</span>
+</h3>
+
+<div class="row">
+
+<div>
+
+<label>Amount</label>
+
+<input
+id="topupAmount"
+type="number"
+min="1"
+step="0.01"
+placeholder="Enter amount">
+
+</div>
+
+<div>
+
+<label>Payment Method</label>
+
+<input
+id="topupMethod"
+value="UPI"
+readonly>
+
+</div>
+
+</div>
+
+<button id="createTopup" class="btn" style="margin-top:15px">
+Create Top-up Request
+</button>
+
+<div id="topupMsg" class="success"></div>
+
+</div>
+
+<div class="panel">
+
+<h3>Payment Details</h3>
+
+<div class="upiBox">
+
+<div class="muted">Pay to UPI</div>
+
+<div id="userUpiId" class="upiId">
+Loading...
+</div>
+
+<img id="userQr" class="qr hidden" alt="UPI QR">
+
+<div id="qrMessage" class="muted">
+QR not configured
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PROFILE -->
+
+<section id="profile" class="tab hidden">
+
+<h2>👤 My Profile</h2>
+
+<div class="panel">
+
+<div class="profileBox">
+
+<div class="profileItem">
+<small>Name</small>
+<b id="profileName">—</b>
+</div>
+
+<div class="profileItem">
+<small>Email</small>
+<b id="profileEmail">—</b>
+</div>
+
+<div class="profileItem">
+<small>Phone</small>
+<b id="profilePhone">—</b>
+</div>
+
+<div class="profileItem">
+<small>Address</small>
+<b id="profileAddress">—</b>
+</div>
+
+<div class="profileItem">
+<small>User ID</small>
+<b id="profileUid">—</b>
+</div>
+
+</div>
+
+<br>
+
+<button id="editProfileBtn" class="btn">
+Edit Profile
+</button>
+
+</div>
+
+</section>
+
+</main>
+</div>
+</section>
+
+
+<!-- ORDER MODAL -->
+
+<div id="orderModal" class="modal hidden">
+
+<div class="modalBox">
+
+<div class="modalHead">
+
+<h3>Order Details</h3>
+
+<button id="closeOrderModal" class="closeBtn">×</button>
+
+</div>
+
+<div id="orderDetails"></div>
+
+</div>
+</div>
+
+
+<!-- CHECKOUT MODAL -->
+
+<div id="checkoutModal" class="modal hidden">
+
+<div class="modalBox">
+
+<div class="modalHead">
+
+<h3>Checkout</h3>
+
+<button id="closeCheckout" class="closeBtn">×</button>
+
+</div>
+
+<div id="checkoutContent"></div>
+
+</div>
+</div>
+
+
+<!-- PROFILE MODAL -->
+
+<div id="profileModal" class="modal hidden">
+
+<div class="modalBox">
+
+<div class="modalHead">
+
+<h3>Edit Profile</h3>
+
+<button id="closeProfile" class="closeBtn">×</button>
+
+</div>
+
+<label>Name</label>
+<input id="editName">
+
+<label>Phone</label>
+<input id="editPhone">
+
+<label>Delivery Address</label>
+<input id="editAddress">
+
+<button id="saveProfile" class="btn full" style="margin-top:18px">
+Save Profile
+</button>
+
+<div id="profileMsg" class="success"></div>
+
+</div>
+</div>
+
+
+<script type="module">
+
+/* =========================================================
+   FIREBASE
+========================================================= */
+
+import {
+initializeApp
+}
+from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+getAuth,
+onAuthStateChanged,
+signInWithEmailAndPassword,
+createUserWithEmailAndPassword,
+signOut
+}
+from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+getFirestore,
+collection,
+doc,
+getDoc,
+setDoc,
+addDoc,
+updateDoc,
+onSnapshot,
+serverTimestamp,
+query,
+where
+}
+from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+
+const firebaseConfig={
+
+apiKey:"AIzaSyDCvvrzh_7L2vckVwMmBX0xGm9yPcoUiN0",
+
+authDomain:"das-fish-centre.firebaseapp.com",
+
+projectId:"das-fish-centre",
+
+storageBucket:"das-fish-centre.firebasestorage.app",
+
+messagingSenderId:"67647520641",
+
+appId:"1:67647520641:web:2246155236a52b714c3280"
+
+};
+
+
+const firebaseApp=initializeApp(firebaseConfig);
+const auth=getAuth(firebaseApp);
+const db=getFirestore(firebaseApp);
+
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+const $=id=>document.getElementById(id);
+
+function money(value){
+return "₹"+Number(value||0).toFixed(2);
+}
+
+function escapeHTML(value){
+
+return String(value??"")
+.replace(/[&<>"']/g,m=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[m]));
+
+}
+
+function getTime(value){
+
+try{
+
+if(value&&typeof value.toMillis==="function"){
+return value.toMillis();
+}
+
+return new Date(value||0).getTime();
+
+}catch{
+return 0;
+}
+
+}
+
+function formatDate(value){
+
+if(!value)return "—";
+
+try{
+
+if(typeof value.toDate==="function"){
+return value.toDate().toLocaleString();
+}
+
+return new Date(value).toLocaleString();
+
+}catch{
+return "—";
+}
+
+}
+
+function statusClass(status){
+
+const s=String(status||"pending").toLowerCase();
+
+if(s==="processing")return "processing";
+if(s==="completed")return "completed";
+if(s==="cancelled")return "cancelled";
+if(s==="rejected")return "rejected";
+
+return "pending";
+}
+
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let currentUser=null;
+let userData={};
+
+let fishData=[];
+let cart=[];
+
+let myOrders=[];
+let myTopups=[];
+
+let unsubFish=null;
+let unsubOrders=null;
+let unsubTopups=null;
+let unsubUser=null;
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+document.querySelectorAll(".nav").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+const tab=btn.dataset.tab;
+
+document.querySelectorAll(".nav")
+.forEach(x=>x.classList.remove("active"));
+
+btn.classList.add("active");
+
+document.querySelectorAll(".tab")
+.forEach(x=>x.classList.add("hidden"));
+
+$(tab).classList.remove("hidden");
+
+});
+
+});
+
+
+/* =========================================================
+   AUTH UI
+========================================================= */
+
+$("showRegister").onclick=()=>{
+
+$("loginForm").classList.add("hidden");
+$("registerForm").classList.remove("hidden");
+
+$("authTitle").textContent="Create User Account";
+$("authError").textContent="";
+
+};
+
+$("showLogin").onclick=()=>{
+
+$("registerForm").classList.add("hidden");
+$("loginForm").classList.remove("hidden");
+
+$("authTitle").textContent="User Login";
+$("authError").textContent="";
+
+};
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+$("loginBtn").onclick=async()=>{
+
+const email=$("loginEmail").value.trim();
+const password=$("loginPassword").value;
+
+$("authError").textContent="";
+
+if(!email||!password){
+
+$("authError").textContent=
+"Enter email and password.";
+
+return;
+}
+
+try{
+
+await signInWithEmailAndPassword(
+auth,
+email,
+password
+);
+
+}catch(error){
+
+console.error(error);
+
+$("authError").textContent=
+"Login failed: "+friendlyAuthError(error);
+
+}
+
+};
+
+
+/* =========================================================
+   AUTH ERROR
+========================================================= */
+
+function friendlyAuthError(error){
+
+const code=error?.code||"";
+
+if(code.includes("invalid-credential"))
+return "Invalid email or password.";
+
+if(code.includes("invalid-email"))
+return "Invalid email address.";
+
+if(code.includes("user-not-found"))
+return "User account not found.";
+
+if(code.includes("wrong-password"))
+return "Wrong password.";
+
+if(code.includes("email-already-in-use"))
+return "Email already registered.";
+
+if(code.includes("weak-password"))
+return "Password is too weak.";
+
+return error?.message||"Something went wrong.";
+
+}
+
+
+/* =========================================================
+   REGISTER
+========================================================= */
+
+$("registerBtn").onclick=async()=>{
+
+$("authError").textContent="";
+
+const name=$("regName").value.trim();
+const email=$("regEmail").value.trim();
+const phone=$("regPhone").value.trim();
+const address=$("regAddress").value.trim();
+const password=$("regPassword").value;
+
+if(!name||!email||!phone||!address){
+
+$("authError").textContent=
+"Please fill all fields.";
+
+return;
+}
+
+if(password.length<6){
+
+$("authError").textContent=
+"Password must be at least 6 characters.";
+
+return;
+}
+
+try{
+
+const result=
+await createUserWithEmailAndPassword(
+auth,
+email,
+password
+);
+
+const uid=result.user.uid;
+
+
+/*
+   IMPORTANT:
+   User document ID = Firebase Authentication UID
+*/
+
+await setDoc(
+doc(db,"users",uid),
+{
+
+uid:uid,
+
+name:name,
+
+email:email,
+
+phone:phone,
+
+deliveryLocation:address,
+
+walletBalance:0,
+
+createdAt:serverTimestamp()
+
+}
+);
+
+$("authError").textContent="";
+
+}catch(error){
+
+console.error(error);
+
+$("authError").textContent=
+"Registration failed: "+
+friendlyAuthError(error);
+
+}
+
+};
+
+
+/* =========================================================
+   AUTH STATE
+========================================================= */
+
+onAuthStateChanged(auth,async user=>{
+
+if(!user){
+
+currentUser=null;
+
+$("authScreen").classList.remove("hidden");
+$("app").classList.add("hidden");
+
+cleanupListeners();
+
+return;
+
+}
+
+currentUser=user;
+
+$("authScreen").classList.add("hidden");
+$("app").classList.remove("hidden");
+
+await loadUserProfile();
+
+loadCart();
+
+startUserListeners();
+
+loadUpiSettings();
+
+renderDashboard();
+
+});
+
+
+/* =========================================================
+   USER PROFILE
+========================================================= */
+
+async function loadUserProfile(){
+
+if(!currentUser)return;
+
+try{
+
+const ref=
+doc(db,"users",currentUser.uid);
+
+const snap=await getDoc(ref);
+
+if(snap.exists()){
+
+userData={
+id:snap.id,
+...snap.data()
+};
+
+}else{
+
+/*
+   Automatically create UID profile
+   for older Firebase Auth accounts.
+*/
+
+userData={
+
+id:currentUser.uid,
+
+uid:currentUser.uid,
+
+name:
+currentUser.email
+?
+currentUser.email.split("@")[0]
+:
+"User",
+
+email:currentUser.email||"",
+
+phone:"",
+
+deliveryLocation:"",
+
+walletBalance:0,
+
+createdAt:serverTimestamp()
+
+};
+
+await setDoc(ref,userData);
+
+}
+
+renderProfile();
+
+}catch(error){
+
+console.error(
+"User profile error:",
+error
+);
+
+}
+
+}
+
+
+/* =========================================================
+   PROFILE REALTIME LISTENER
+========================================================= */
+
+function startUserProfileListener(){
+
+if(!currentUser)return;
+
+if(unsubUser){
+unsubUser();
+}
+
+unsubUser=
+onSnapshot(
+doc(db,"users",currentUser.uid),
+snap=>{
+
+if(!snap.exists())return;
+
+userData={
+id:snap.id,
+...snap.data()
+};
+
+renderProfile();
+renderDashboard();
+
+},
+error=>{
+
+console.error(
+"Profile listener:",
+error
+);
+
+});
+
+}
+
+
+/* =========================================================
+   PROFILE RENDER
+========================================================= */
+
+function renderProfile(){
+
+const name=
+userData.name||
+currentUser?.email||
+"User";
+
+$("dashName").textContent=name;
+
+$("profileName").textContent=
+userData.name||"—";
+
+$("profileEmail").textContent=
+userData.email||
+currentUser?.email||
+"—";
+
+$("profilePhone").textContent=
+userData.phone||"—";
+
+$("profileAddress").textContent=
+userData.deliveryLocation||"—";
+
+$("profileUid").textContent=
+currentUser?.uid||"—";
+
+const wallet=
+Number(userData.walletBalance||0);
+
+$("statWallet").textContent=
+money(wallet);
+
+$("walletBalance").textContent=
+money(wallet);
+
+}
+
+
+/* =========================================================
+   EDIT PROFILE
+========================================================= */
+
+$("editProfileBtn").onclick=()=>{
+
+$("editName").value=
+userData.name||"";
+
+$("editPhone").value=
+userData.phone||"";
+
+$("editAddress").value=
+userData.deliveryLocation||"";
+
+$("profileMsg").textContent="";
+
+$("profileModal")
+.classList.remove("hidden");
+
+};
+
+$("closeProfile").onclick=()=>{
+$("profileModal").classList.add("hidden");
+};
+
+$("saveProfile").onclick=async()=>{
+
+if(!currentUser)return;
+
+const name=$("editName").value.trim();
+const phone=$("editPhone").value.trim();
+const address=$("editAddress").value.trim();
+
+if(!name){
+
+$("profileMsg").textContent=
+"Name is required.";
+
+return;
+}
+
+try{
+
+await updateDoc(
+doc(db,"users",currentUser.uid),
+{
+
+name:name,
+phone:phone,
+deliveryLocation:address
+
+}
+);
+
+$("profileMsg").textContent=
+"Profile updated successfully.";
+
+setTimeout(()=>{
+$("profileModal").classList.add("hidden");
+},700);
+
+}catch(error){
+
+console.error(error);
+
+$("profileMsg").textContent=
+"Update failed: "+error.message;
+
+}
+
+};
+
+
+/* =========================================================
+   CART
+========================================================= */
+
+function cartKey(){
+
+return currentUser
+?
+"dasFishCart_"+currentUser.uid
+:
+"dasFishCart_guest";
+
+}
+
+function loadCart(){
+
+try{
+
+cart=
+JSON.parse(
+localStorage.getItem(cartKey())||"[]"
+);
+
+if(!Array.isArray(cart))cart=[];
+
+}catch{
+
+cart=[];
+
+}
+
+renderCart();
+renderDashboard();
+
+}
+
+function saveCart(){
+
+localStorage.setItem(
+cartKey(),
+JSON.stringify(cart)
+);
+
+renderCart();
+renderDashboard();
+
+}
+
+function cartTotal(){
+
+return cart.reduce(
+(sum,item)=>
+sum+
+Number(item.pricePerKg||0)*
+Number(item.qty||0),
+0
+);
+
+}
+
+function updateCartQty(index,value){
+
+const qty=
+Math.round(Number(value)*10)/10;
+
+if(!Number.isFinite(qty)||qty<=0){
+
+cart.splice(index,1);
+
+}else{
+
+cart[index].qty=qty;
+
+}
+
+saveCart();
+
+}
+
+function removeCartItem(index){
+
+cart.splice(index,1);
+saveCart();
+
+}
+
+
+/* =========================================================
+   FISH LISTENER
+========================================================= */
+
+function startUserListeners(){
+
+if(!currentUser)return;
+
+
+/* PROFILE */
+
+startUserProfileListener();
+
+
+/* FISH */
+
+if(unsubFish)unsubFish();
+
+unsubFish=
+onSnapshot(
+collection(db,"fish_inventory"),
+
+snapshot=>{
+
+fishData=
+snapshot.docs.map(d=>({
+id:d.id,
+...d.data()
+}));
+
+renderFish();
+
+},
+
+error=>{
+
+console.error("Fish listener:",error);
+
+$("fishGrid").innerHTML=
+`<div class="panel">
+Unable to load fish.
+<br><br>
+<span class="muted">
+${escapeHTML(error.message)}
+</span>
+</div>`;
+
+});
+
+
+/* ORDERS */
+
+if(unsubOrders)unsubOrders();
+
+const ordersQuery=
+query(
+collection(db,"orders"),
+where("userId","==",currentUser.uid)
+);
+
+unsubOrders=
+onSnapshot(
+ordersQuery,
+
+snapshot=>{
+
+myOrders=
+snapshot.docs.map(d=>({
+id:d.id,
+...d.data()
+}));
+
+myOrders.sort(
+(a,b)=>
+getTime(b.createdAt)-
+getTime(a.createdAt)
+);
+
+$("statOrders").textContent=
+myOrders.length;
+
+renderOrders();
+renderDashboard();
+
+},
+
+error=>{
+
+console.error(
+"Orders listener:",
+error
+);
+
+});
+
+
+/* TOPUPS */
+
+if(unsubTopups)unsubTopups();
+
+const topupQuery=
+query(
+collection(db,"topup_requests"),
+where("userId","==",currentUser.uid)
+);
+
+unsubTopups=
+onSnapshot(
+topupQuery,
+
+snapshot=>{
+
+myTopups=
+snapshot.docs.map(d=>({
+id:d.id,
+...d.data()
+}));
+
+myTopups.sort(
+(a,b)=>
+getTime(b.createdAt)-
+getTime(a.createdAt)
+);
+
+const pending=
+myTopups.filter(
+x=>
+String(x.status||"pending")
+.toLowerCase()==="pending"
+).length;
+
+$("statPendingTopups").textContent=
+pending;
+
+renderTopups();
+renderDashboard();
+
+},
+
+error=>{
+
+console.error(
+"Topup listener:",
+error
+);
+
+});
+
+}
+
+
+/* =========================================================
+   CLEANUP
+========================================================= */
+
+function cleanupListeners(){
+
+if(unsubFish)unsubFish();
+if(unsubOrders)unsubOrders();
+if(unsubTopups)unsubTopups();
+if(unsubUser)unsubUser();
+
+unsubFish=null;
+unsubOrders=null;
+unsubTopups=null;
+unsubUser=null;
+
+}
+
+
+/* =========================================================
+   FISH SHOP
+========================================================= */
+
+function renderFish(){
+
+const search=
+$("fishSearch")
+.value
+.trim()
+.toLowerCase();
+
+const filtered=
+fishData.filter(f=>
+String(f.name||"")
+.toLowerCase()
+.includes(search)
+);
+
+if(!filtered.length){
+
+$("fishGrid").innerHTML=
+`<div class="panel">
+<div class="empty">
+No fish available.
+</div>
+</div>`;
+
+return;
+
+}
+
+$("fishGrid").innerHTML=
+filtered.map(f=>{
+
+const name=f.name||"Fish";
+
+const price=
+Number(
+f.pricePerKg ??
+f.price ??
+f.rate ??
+0
+);
+
+const image=
+f.imageUrl||
+f.image||
+f.photo||
+"https://images.unsplash.com/photo-1534766555764-ce878a5e3a2b?auto=format&fit=crop&w=800&q=80";
+
+const stock=
+f.stock ??
+f.quantity ??
+null;
+
+return `
+
+<div class="fishCard">
+
+<img
+src="${escapeHTML(image)}"
+alt="${escapeHTML(name)}"
+onerror="this.src='https://images.unsplash.com/photo-1534766555764-ce878a5e3a2b?auto=format&fit=crop&w=800&q=80'"
+>
+
+<div class="fishInfo">
+
+<div class="fishName">
+${escapeHTML(name)}
+</div>
+
+<div class="price">
+${money(price)} / KG
+</div>
+
+${
+stock!==null
+?
+`<div class="muted">
+Stock: ${escapeHTML(stock)}
+</div>`
+:
+""
+}
+
+<div class="qtyRow" style="margin-top:10px">
+
+<input
+type="number"
+min="0.1"
+step="0.1"
+value="1"
+id="qty_${escapeHTML(f.id)}"
+>
+
+<button
+class="btn addCart"
+data-id="${escapeHTML(f.id)}"
+>
+Add
+</button>
+
+</div>
+
+</div>
+</div>
+
+`;
+
+}).join("");
+
+document
+.querySelectorAll(".addCart")
+.forEach(button=>{
+
+button.onclick=()=>{
+
+const id=button.dataset.id;
+
+const fish=
+fishData.find(x=>x.id===id);
+
+if(!fish)return;
+
+const qtyInput=
+$("qty_"+id);
+
+const qty=
+Math.round(
+Number(qtyInput?.value||1)*10
+)/10;
+
+if(!Number.isFinite(qty)||qty<=0){
+
+alert("Invalid quantity.");
+
+return;
+
+}
+
+const price=
+Number(
+fish.pricePerKg ??
+fish.price ??
+fish.rate ??
+0
+);
+
+const existing=
+cart.find(x=>x.fishId===id);
+
+if(existing){
+
+existing.qty=
+Math.round(
+(Number(existing.qty)+qty)*10
+)/10;
+
+}else{
+
+cart.push({
+
+fishId:id,
+
+name:fish.name||"Fish",
+
+pricePerKg:price,
+
+qty:qty
+
+});
+
+}
+
+saveCart();
+
+button.textContent="Added ✓";
+
+setTimeout(()=>{
+button.textContent="Add";
+},800);
+
+};
+
+});
+
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+$("fishSearch").addEventListener(
+"input",
+renderFish
+);
+
+
+/* =========================================================
+   CART RENDER
+========================================================= */
+
+function renderCart(){
+
+$("statCart").textContent=
+cart.length;
+
+if(!cart.length){
+
+$("cartBody").innerHTML=
+`<div class="empty">
+Your cart is empty.
+<br><br>
+<button class="btn" id="goShopBtn">
+Go To Shop
+</button>
+</div>`;
+
+$("cartTotal").innerHTML="";
+
+const go=$("goShopBtn");
+
+if(go){
+
+go.onclick=()=>{
+
+document
+.querySelector('[data-tab="shop"]')
+.click();
+
+};
+
+}
+
+return;
+
+}
+
+$("cartBody").innerHTML=
+cart.map((item,index)=>`
+
+<div class="cartItem">
+
+<div class="cartLeft">
+
+<div class="cartName">
+${escapeHTML(item.name)}
+</div>
+
+<div class="cartMeta">
+${money(item.pricePerKg)} / KG
+</div>
+
+</div>
+
+<div class="cartActions">
+
+<input
+type="number"
+min="0.1"
+step="0.1"
+value="${Number(item.qty||1)}"
+data-index="${index}"
+class="cartQty"
+>
+
+<button
+class="btn danger removeCart"
+data-index="${index}">
+×
+</button>
+
+</div>
+
+</div>
+
+`).join("");
+
+const total=cartTotal();
+
+$("cartTotal").innerHTML=`
+
+<div class="totalBox">
+
+<div class="totalLine">
+<span>Items</span>
+<b>${cart.length}</b>
+</div>
+
+<div class="totalLine">
+<span>Total</span>
+<b class="grandTotal">
+${money(total)}
+</b>
+</div>
+
+<button
+id="checkoutBtn"
+class="btn full"
+style="margin-top:12px">
+Proceed to Checkout
+</button>
+
+</div>
+`;
+
+document
+.querySelectorAll(".cartQty")
+.forEach(input=>{
+
+input.addEventListener(
+"change",
+()=>{
+
+updateCartQty(
+Number(input.dataset.index),
+input.value
+);
+
+});
+
+});
+
+document
+.querySelectorAll(".removeCart")
+.forEach(button=>{
+
+button.addEventListener(
+"click",
+()=>{
+
+removeCartItem(
+Number(button.dataset.index)
+);
+
+});
+
+});
+
+$("checkoutBtn").onclick=
+openCheckout;
+
+}
+
+
+/* =========================================================
+   CHECKOUT
+========================================================= */
+
+function openCheckout(){
+
+if(!cart.length){
+
+alert("Cart is empty.");
+return;
+
+}
+
+const total=cartTotal();
+
+$("checkoutContent").innerHTML=`
+
+<p class="muted">
+Review your order before placing it.
+</p>
+
+<div class="orderItems">
+
+${cart.map(item=>`
+
+<div class="totalLine">
+
+<span>
+${escapeHTML(item.name)}
+× ${item.qty}
+</span>
+
+<b>
+${money(
+Number(item.pricePerKg||0)*
+Number(item.qty||0)
+)}
+</b>
+
+</div>
+
+`).join("")}
+
+<hr>
+
+<div class="totalLine grandTotal">
+
+<span>Total</span>
+
+<b>${money(total)}</b>
+
+</div>
+
+</div>
+
+<label>Delivery Address</label>
+
+<input
+id="checkoutAddress"
+value="${escapeHTML(
+userData.deliveryLocation||""
+)}"
+placeholder="Delivery address"
+>
+
+<label>Payment Method</label>
+
+<select id="checkoutPayment">
+
+<option value="wallet">
+Wallet
+</option>
+
+<option value="cash_on_delivery">
+Cash on Delivery
+</option>
+
+</select>
+
+<div class="muted" style="margin-top:8px;font-size:13px">
+Wallet payments require secure server-side balance deduction.
+</div>
+
+<button
+id="placeOrderBtn"
+class="btn full"
+style="margin-top:18px">
+Place Order
+</button>
+
+<div id="checkoutMsg" class="error"></div>
+
+`;
+
+$("checkoutModal")
+.classList.remove("hidden");
+
+$("placeOrderBtn").onclick=
+placeOrder;
+
+}
+
+
+/* =========================================================
+   PLACE ORDER
+========================================================= */
+
+async function placeOrder(){
+
+if(!currentUser||!cart.length)return;
+
+const address=
+$("checkoutAddress")
+.value.trim();
+
+const payment=
+$("checkoutPayment")
+.value;
+
+const msg=$("checkoutMsg");
+
+msg.textContent="";
+
+if(!address){
+
+msg.textContent=
+"Please enter delivery address.";
+
+return;
+
+}
+
+const total=cartTotal();
+
+if(total<=0){
+
+msg.textContent=
+"Invalid order total.";
+
+return;
+
+}
+
+
+/*
+   Client keeps a snapshot of cart prices.
+*/
+
+const items=
+cart.map(item=>({
+
+fishId:item.fishId,
+
+name:item.name,
+
+pricePerKg:Number(item.pricePerKg||0),
+
+qty:Number(item.qty||0),
+
+subtotal:
+Number(item.pricePerKg||0)*
+Number(item.qty||0)
+
+}));
+
+try{
+
+/*
+   IMPORTANT:
+   Wallet balance is NOT deducted from client.
+   This prevents users from modifying their balance
+   through browser code.
+*/
+
+if(payment==="wallet"){
+
+const freshUser=
+await getDoc(
+doc(db,"users",currentUser.uid)
+);
+
+const wallet=
+Number(
+freshUser.data()?.walletBalance||0
+);
+
+if(wallet<total){
+
+msg.textContent=
+"Insufficient wallet balance.";
+
+return;
+
+}
+
+msg.textContent=
+"Wallet payment is disabled until secure server-side wallet deduction is configured.";
+
+return;
+
+}
+
+
+const orderRef=
+await addDoc(
+collection(db,"orders"),
+{
+
+userId:currentUser.uid,
+
+userName:
+userData.name||
+currentUser.email||
+"User",
+
+userEmail:
+currentUser.email||"",
+
+items:items,
+
+total:total,
+
+paymentMethod:payment,
+
+status:"pending",
+
+deliveryAddress:address,
+
+createdAt:serverTimestamp()
+
+}
+);
+
+cart=[];
+
+saveCart();
+
+$("checkoutModal")
+.classList.add("hidden");
+
+alert(
+"Order placed successfully!\n\n"+
+"Order ID: "+orderRef.id
+);
+
+document
+.querySelector('[data-tab="orders"]')
+.click();
+
+}catch(error){
+
+console.error(
+"Order error:",
+error
+);
+
+msg.textContent=
+"Order failed: "+error.message;
+
+}
+
+}
+
+
+/* =========================================================
+   ORDERS RENDER
+========================================================= */
+
+function renderOrders(){
+
+if(!myOrders.length){
+
+$("ordersBody").innerHTML=
+`<tr>
+<td colspan="7" class="empty">
+No orders found.
+</td>
+</tr>`;
+
+return;
+
+}
+
+$("ordersBody").innerHTML=
+myOrders.map(order=>{
+
+const items=
+Array.isArray(order.items)
+?
+order.items
+:
+[];
+
+const itemText=
+items.map(item=>
+`${escapeHTML(item.name||"Fish")} × ${Number(item.qty||0)}`
+).join("<br>");
+
+const status=
+String(order.status||"pending");
+
+return `
+
+<tr>
+
+<td>
+<small>
+${escapeHTML(order.id)}
+</small>
+</td>
+
+<td>
+${itemText||"—"}
+</td>
+
+<td>
+${money(order.total)}
+</td>
+
+<td>
+${escapeHTML(
+order.paymentMethod||"—"
+)}
+</td>
+
+<td>
+<span class="badge ${statusClass(status)}">
+${escapeHTML(status)}
+</span>
+</td>
+
+<td>
+${formatDate(order.createdAt)}
+</td>
+
+<td>
+
+<button
+class="btn secondary viewOrder"
+data-id="${escapeHTML(order.id)}">
+View
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+}).join("");
+
+document
+.querySelectorAll(".viewOrder")
+.forEach(button=>{
+
+button.onclick=()=>{
+
+const order=
+myOrders.find(
+x=>x.id===button.dataset.id
+);
+
+if(order){
+openOrderDetails(order);
+}
+
+};
+
+});
+
+}
+
+
+/* =========================================================
+   ORDER DETAILS
+========================================================= */
+
+function openOrderDetails(order){
+
+const items=
+Array.isArray(order.items)
+?
+order.items
+:
+[];
+
+$("orderDetails").innerHTML=`
+
+<div class="infoBox">
+
+<div class="totalLine">
+<span>Order ID</span>
+<b>${escapeHTML(order.id)}</b>
+</div>
+
+<div class="totalLine">
+<span>Status</span>
+<span class="badge ${statusClass(order.status)}">
+${escapeHTML(order.status||"pending")}
+</span>
+</div>
+
+<div class="totalLine">
+<span>Payment</span>
+<b>${escapeHTML(order.paymentMethod||"—")}</b>
+</div>
+
+<div class="totalLine">
+<span>Date</span>
+<b>${formatDate(order.createdAt)}</b>
+</div>
+
+</div>
+
+<div class="orderItems">
+
+<h4>Items</h4>
+
+${items.map(item=>`
+
+<div class="totalLine">
+
+<span>
+${escapeHTML(item.name||"Fish")}
+× ${Number(item.qty||0)}
+</span>
+
+<b>
+${money(item.subtotal)}
+</b>
+
+</div>
+
+`).join("")}
+
+<hr>
+
+<div class="totalLine grandTotal">
+
+<span>Total</span>
+
+<b>${money(order.total)}</b>
+
+</div>
+
+</div>
+
+<div class="infoBox">
+
+<strong>Delivery Address</strong>
+
+<div class="muted" style="margin-top:7px">
+${escapeHTML(order.deliveryAddress||"—")}
+</div>
+
+</div>
+
+`;
+
+$("orderModal")
+.classList.remove("hidden");
+
+}
+
+
+/* =========================================================
+   TOPUPS
+========================================================= */
+
+function renderTopups(){
+
+if(!myTopups.length){
+
+$("topupBody").innerHTML=
+`<tr>
+<td colspan="4" class="empty">
+No top-up requests found.
+</td>
+</tr>`;
+
+return;
+
+}
+
+$("topupBody").innerHTML=
+myTopups.map(item=>{
+
+const status=
+String(item.status||"pending");
+
+return `
+
+<tr>
+
+<td>
+${money(item.amount)}
+</td>
+
+<td>
+${escapeHTML(item.method||"UPI")}
+</td>
+
+<td>
+
+<span class="badge ${statusClass(status)}">
+${escapeHTML(status)}
+</span>
+
+</td>
+
+<td>
+${formatDate(item.createdAt)}
+</td>
+
+</tr>
+
+`;
+
+}).join("");
+
+}
+
+
+/* =========================================================
+   CREATE TOPUP
+========================================================= */
+
+$("createTopup").onclick=async()=>{
+
+if(!currentUser)return;
+
+const amount=
+Number($("topupAmount").value);
+
+const msg=$("topupMsg");
+
+msg.textContent="";
+
+if(!Number.isFinite(amount)||amount<=0){
+
+msg.textContent=
+"Enter a valid amount.";
+
+return;
+
+}
+
+try{
+
+await addDoc(
+collection(db,"topup_requests"),
+{
+
+userId:currentUser.uid,
+
+userName:
+userData.name||
+currentUser.email||
+"User",
+
+userEmail:
+currentUser.email||"",
+
+amount:amount,
+
+method:"UPI",
+
+status:"pending",
+
+createdAt:serverTimestamp()
+
+}
+);
+
+$("topupAmount").value="";
+
+msg.textContent=
+"Top-up request submitted. Wait for admin approval.";
+
+}catch(error){
+
+console.error(error);
+
+msg.textContent=
+"Top-up failed: "+error.message;
+
+}
+
+};
+
+
+/* =========================================================
+   UPI SETTINGS
+========================================================= */
+
+async function loadUpiSettings(){
+
+try{
+
+/*
+   Expected admin document:
+   app_settings/payment
+
+   Fields:
+   upiId
+   qrUrl
+*/
+
+const snap=
+await getDoc(
+doc(db,"app_settings","payment")
+);
+
+if(!snap.exists()){
+
+$("userUpiId").textContent=
+"UPI not configured";
+
+$("qrMessage").textContent=
+"Ask admin to configure payment details.";
+
+return;
+
+}
+
+const data=snap.data();
+
+const upi=
+data.upiId||
+data.upi||
+data.paymentUpi||
+"";
+
+const qr=
+data.qrUrl||
+data.qrImage||
+data.qr||
+"";
+
+$("userUpiId").textContent=
+upi||"UPI not configured";
+
+if(qr){
+
+$("userQr").src=qr;
+$("userQr").classList.remove("hidden");
+$("qrMessage").textContent=
+"Scan QR or pay using UPI ID.";
+
+}else{
+
+$("userQr").classList.add("hidden");
+$("qrMessage").textContent=
+"QR not configured.";
+
+}
+
+}catch(error){
+
+console.error(
+"UPI settings:",
+error
+);
+
+$("userUpiId").textContent=
+"Unable to load UPI";
+
+$("qrMessage").textContent=
+error.message;
+
+}
+
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+function renderDashboard(){
+
+renderProfile();
+
+$("statCart").textContent=
+cart.length;
+
+$("statOrders").textContent=
+myOrders.length;
+
+const pending=
+myTopups.filter(
+x=>
+String(x.status||"pending")
+.toLowerCase()==="pending"
+).length;
+
+$("statPendingTopups").textContent=
+pending;
+
+if(!myOrders.length){
+
+$("dashboardOrders").innerHTML=
+`<div class="empty">
+No orders yet.
+</div>`;
+
+return;
+
+}
+
+const latest=
+myOrders.slice(0,5);
+
+$("dashboardOrders").innerHTML=
+latest.map(order=>`
+
+<div class="cartItem">
+
+<div>
+
+<div class="cartName">
+Order #${escapeHTML(
+String(order.id).slice(0,8)
+)}
+</div>
+
+<div class="cartMeta">
+${formatDate(order.createdAt)}
+</div>
+
+</div>
+
+<div style="text-align:right">
+
+<div class="grandTotal">
+${money(order.total)}
+</div>
+
+<span class="badge ${statusClass(order.status)}">
+${escapeHTML(order.status||"pending")}
+</span>
+
+</div>
+
+</div>
+
+`).join("");
+
+}
+
+
+/* =========================================================
+   MODAL CLOSE BUTTONS
+========================================================= */
+
+$("closeOrderModal").onclick=()=>{
+$("orderModal").classList.add("hidden");
+};
+
+$("closeCheckout").onclick=()=>{
+$("checkoutModal").classList.add("hidden");
+};
+
+
+/* Close when clicking dark background */
+
+["orderModal","checkoutModal","profileModal"]
+.forEach(id=>{
+
+$(id).addEventListener("click",e=>{
+
+if(e.target.id===id){
+$(id).classList.add("hidden");
+}
+
+});
+
+});
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+$("logoutBtn").onclick=async()=>{
+
+try{
+
+await signOut(auth);
+
+}catch(error){
+
+console.error(error);
+
+}
+
+};
+
+
+/* =========================================================
+   INITIAL
+========================================================= */
+
+$("userUpiId").textContent=
+"Loading...";
+
+$("qrMessage").textContent=
+"Loading payment details...";
+
+</script>
+
+</body>
+</html>
